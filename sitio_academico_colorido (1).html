@@ -1,0 +1,771 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&family=Playfair+Display:wght@700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@latest/tabler-icons.min.css">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --c1:#4F46E5;--c1l:#EEF2FF;--c1m:#818CF8;
+  --c2:#0891B2;--c2l:#E0F9FF;--c2m:#67E8F9;
+  --c3:#D97706;--c3l:#FEF3C7;--c3m:#FCD34D;
+  --c4:#DC2626;--c4l:#FEE2E2;--c4m:#FCA5A5;
+  --c5:#7C3AED;--c5l:#F5F3FF;--c5m:#C4B5FD;
+  --c6:#059669;--c6l:#ECFDF5;--c6m:#6EE7B7;
+}
+body{font-family:'Nunito',sans-serif;background:#F1F5F9;color:#1E293B;min-height:100vh}
+
+/* HEADER */
+.header{background:linear-gradient(135deg,#4F46E5 0%,#7C3AED 50%,#0891B2 100%);padding:0;position:sticky;top:0;z-index:200;box-shadow:0 4px 20px rgba(79,70,229,0.4)}
+.header-inner{display:flex;align-items:center;justify-content:space-between;padding:12px 20px}
+.logo{display:flex;align-items:center;gap:10px}
+.logo-icon{width:40px;height:40px;background:rgba(255,255,255,0.2);border-radius:12px;display:flex;align-items:center;justify-content:center;backdrop-filter:blur(10px)}
+.logo-icon i{font-size:22px;color:#fff}
+.logo-text{color:#fff;font-weight:900;font-size:18px;line-height:1.1}
+.logo-sub{font-size:11px;color:rgba(255,255,255,0.75);font-weight:400}
+.header-btns{display:flex;gap:8px}
+.hbtn{display:inline-flex;align-items:center;gap:6px;padding:8px 14px;border-radius:100px;font-size:12px;font-weight:700;border:none;cursor:pointer;transition:all 0.2s;font-family:'Nunito',sans-serif}
+.hbtn-white{background:rgba(255,255,255,0.2);color:#fff;border:1.5px solid rgba(255,255,255,0.35)}
+.hbtn-white:hover{background:rgba(255,255,255,0.35)}
+.hbtn-solid{background:#fff;color:#4F46E5}
+.hbtn-solid:hover{background:#EEF2FF;transform:scale(1.03)}
+
+/* NAV TABS */
+.nav-tabs{display:flex;gap:4px;padding:0 16px 12px;overflow-x:auto}
+.nav-tab{display:flex;align-items:center;gap:7px;padding:8px 16px;border-radius:100px;font-size:12px;font-weight:700;cursor:pointer;transition:all 0.2s;color:rgba(255,255,255,0.7);white-space:nowrap;border:1.5px solid transparent}
+.nav-tab:hover{background:rgba(255,255,255,0.15);color:#fff}
+.nav-tab.active{background:#fff;color:#4F46E5;border-color:#fff;box-shadow:0 4px 12px rgba(0,0,0,0.15)}
+.nav-tab i{font-size:15px}
+
+/* LAYOUT */
+.layout{display:grid;grid-template-columns:240px 1fr;min-height:calc(100vh - 108px)}
+
+/* SIDEBAR */
+.sidebar{background:#fff;border-right:1.5px solid #E2E8F0;padding:16px 12px;overflow-y:auto}
+.sb-section{margin-bottom:20px}
+.sb-label{font-size:10px;font-weight:800;letter-spacing:0.1em;color:#94A3B8;padding:0 8px;margin-bottom:8px;text-transform:uppercase}
+.sb-item{display:flex;align-items:center;gap:9px;padding:9px 10px;border-radius:12px;font-size:13px;font-weight:600;color:#64748B;cursor:pointer;transition:all 0.2s;margin-bottom:3px;border:1.5px solid transparent}
+.sb-item:hover{background:#F8FAFC;color:#1E293B}
+.sb-item.active-blue{background:#EEF2FF;color:#4F46E5;border-color:#C7D2FE}
+.sb-item.active-cyan{background:#E0F9FF;color:#0891B2;border-color:#A5F3FC}
+.sb-item.active-amber{background:#FEF3C7;color:#D97706;border-color:#FDE68A}
+.sb-item.active-purple{background:#F5F3FF;color:#7C3AED;border-color:#DDD6FE}
+.sb-icon{width:28px;height:28px;border-radius:8px;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.sb-icon i{font-size:15px}
+.ic-blue{background:#EEF2FF;color:#4F46E5}
+.ic-cyan{background:#E0F9FF;color:#0891B2}
+.ic-amber{background:#FEF3C7;color:#D97706}
+.ic-purple{background:#F5F3FF;color:#7C3AED}
+.ic-green{background:#ECFDF5;color:#059669}
+.ic-red{background:#FEE2E2;color:#DC2626}
+.sb-add{display:flex;align-items:center;gap:8px;padding:8px 10px;border-radius:12px;font-size:12px;font-weight:700;color:#94A3B8;cursor:pointer;border:1.5px dashed #CBD5E1;width:100%;background:none;margin-top:6px;transition:all 0.2s;font-family:'Nunito',sans-serif}
+.sb-add:hover{border-color:#4F46E5;color:#4F46E5;background:#EEF2FF}
+
+/* CONTENT */
+.content{padding:24px;overflow-y:auto}
+.page{display:none}
+.page.active{display:block;animation:fadeIn 0.3s ease}
+@keyframes fadeIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
+
+/* PAGE HERO */
+.hero{border-radius:20px;padding:28px;margin-bottom:20px;position:relative;overflow:hidden}
+.hero-blue{background:linear-gradient(135deg,#4F46E5,#7C3AED)}
+.hero-cyan{background:linear-gradient(135deg,#0891B2,#0369A1)}
+.hero-amber{background:linear-gradient(135deg,#D97706,#DC2626)}
+.hero-purple{background:linear-gradient(135deg,#7C3AED,#DB2777)}
+.hero-badge{display:inline-block;background:rgba(255,255,255,0.2);color:#fff;font-size:10px;font-weight:800;padding:4px 12px;border-radius:100px;letter-spacing:0.08em;margin-bottom:10px;backdrop-filter:blur(5px);border:1px solid rgba(255,255,255,0.3)}
+.hero-title{font-family:'Playfair Display',serif;font-size:26px;color:#fff;margin-bottom:8px;line-height:1.2}
+.hero-desc{font-size:14px;color:rgba(255,255,255,0.85);line-height:1.6;max-width:600px}
+.hero-deco{position:absolute;right:-20px;top:-20px;width:120px;height:120px;border-radius:50%;background:rgba(255,255,255,0.1)}
+.hero-deco2{position:absolute;right:60px;bottom:-30px;width:80px;height:80px;border-radius:50%;background:rgba(255,255,255,0.07)}
+
+/* BLOCKS */
+.block{background:#fff;border-radius:16px;padding:20px;margin-bottom:16px;border:1.5px solid #E2E8F0;position:relative;transition:all 0.2s}
+.block:hover{box-shadow:0 8px 24px rgba(0,0,0,0.08);transform:translateY(-1px)}
+.block:hover .block-acts{opacity:1}
+.block-acts{position:absolute;top:14px;right:14px;display:flex;gap:6px;opacity:0;transition:opacity 0.2s}
+.act-btn{width:30px;height:30px;border-radius:8px;border:none;cursor:pointer;display:flex;align-items:center;justify-content:center;font-size:14px;transition:all 0.15s}
+.act-edit{background:#EEF2FF;color:#4F46E5}
+.act-edit:hover{background:#4F46E5;color:#fff}
+.act-del{background:#FEE2E2;color:#DC2626}
+.act-del:hover{background:#DC2626;color:#fff}
+.block-tag{display:inline-flex;align-items:center;gap:5px;font-size:10px;font-weight:800;padding:3px 10px;border-radius:100px;margin-bottom:10px;letter-spacing:0.06em}
+.tag-blue{background:#EEF2FF;color:#4F46E5}
+.tag-cyan{background:#E0F9FF;color:#0891B2}
+.tag-amber{background:#FEF3C7;color:#D97706}
+.tag-green{background:#ECFDF5;color:#059669}
+.tag-purple{background:#F5F3FF;color:#7C3AED}
+.tag-red{background:#FEE2E2;color:#DC2626}
+.block-title{font-size:17px;font-weight:800;color:#1E293B;margin-bottom:8px}
+.block-body{font-size:14px;color:#64748B;line-height:1.7}
+[contenteditable="true"]:focus{outline:2px solid #818CF8;outline-offset:2px;border-radius:6px}
+
+/* SOURCE CARDS */
+.src-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:12px;margin-top:14px}
+.src-card{border-radius:14px;padding:16px;border:2px solid transparent;cursor:pointer;transition:all 0.25s;text-decoration:none;display:block}
+.src-card:hover{transform:translateY(-3px);box-shadow:0 12px 28px rgba(0,0,0,0.12)}
+.sc-blue{background:#EEF2FF;border-color:#C7D2FE}.sc-blue:hover{background:#E0E7FF;border-color:#818CF8}
+.sc-cyan{background:#E0F9FF;border-color:#A5F3FC}.sc-cyan:hover{background:#CFFAFE;border-color:#22D3EE}
+.sc-green{background:#ECFDF5;border-color:#A7F3D0}.sc-green:hover{background:#D1FAE5;border-color:#34D399}
+.sc-purple{background:#F5F3FF;border-color:#DDD6FE}.sc-purple:hover{background:#EDE9FE;border-color:#A78BFA}
+.src-ico{width:44px;height:44px;border-radius:12px;display:flex;align-items:center;justify-content:center;margin-bottom:10px;font-size:22px}
+.sic-blue{background:#4F46E5;color:#fff}
+.sic-cyan{background:#0891B2;color:#fff}
+.sic-green{background:#059669;color:#fff}
+.sic-purple{background:#7C3AED;color:#fff}
+.src-name{font-size:13px;font-weight:800;margin-bottom:4px}
+.src-desc{font-size:11px;line-height:1.5;color:#64748B}
+.src-link{display:inline-flex;align-items:center;gap:4px;margin-top:8px;font-size:11px;font-weight:700;padding:4px 10px;border-radius:100px;text-decoration:none}
+.sl-blue{background:#4F46E5;color:#fff}.sl-cyan{background:#0891B2;color:#fff}.sl-green{background:#059669;color:#fff}.sl-purple{background:#7C3AED;color:#fff}
+
+/* STEPS */
+.steps{margin-top:14px;display:flex;flex-direction:column;gap:8px}
+.step{display:flex;align-items:flex-start;gap:12px;padding:12px;border-radius:12px;background:#F8FAFC;border:1.5px solid #E2E8F0;transition:all 0.2s}
+.step:hover{background:#EEF2FF;border-color:#C7D2FE}
+.step-n{width:28px;height:28px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:800;flex-shrink:0;color:#fff}
+.sn-blue{background:#4F46E5}.sn-cyan{background:#0891B2}.sn-amber{background:#D97706}.sn-green{background:#059669}.sn-purple{background:#7C3AED}
+.step-text{font-size:13px;color:#475569;line-height:1.5}
+
+/* TOOL CARDS */
+.tool-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:14px;margin-top:14px}
+.tool-card{border-radius:16px;padding:18px;border:2px solid transparent;transition:all 0.25s;position:relative;overflow:hidden}
+.tool-card:hover{transform:translateY(-4px);box-shadow:0 16px 32px rgba(0,0,0,0.12)}
+.tc-ppt{background:linear-gradient(135deg,#FEF3C7,#FDE68A);border-color:#FCD34D}
+.tc-prezi{background:linear-gradient(135deg,#E0F9FF,#CFFAFE);border-color:#67E8F9}
+.tc-canva{background:linear-gradient(135deg,#F5F3FF,#EDE9FE);border-color:#C4B5FD}
+.tc-google{background:linear-gradient(135deg,#ECFDF5,#D1FAE5);border-color:#6EE7B7}
+.tc-ms{background:linear-gradient(135deg,#EEF2FF,#E0E7FF);border-color:#A5B4FC}
+.tc-word{background:linear-gradient(135deg,#EEF2FF,#E0E7FF);border-color:#A5B4FC}
+.tc-gdocs{background:linear-gradient(135deg,#ECFDF5,#D1FAE5);border-color:#6EE7B7}
+.tc-libre{background:linear-gradient(135deg,#FEE2E2,#FECACA);border-color:#FCA5A5}
+.tool-icon{font-size:28px;margin-bottom:10px}
+.tool-name{font-size:14px;font-weight:800;margin-bottom:5px}
+.tool-desc{font-size:11px;color:#475569;line-height:1.5}
+.tool-tags{display:flex;flex-wrap:wrap;gap:4px;margin-top:8px}
+.pill{font-size:10px;font-weight:700;padding:2px 8px;border-radius:100px}
+.p-blue{background:#EEF2FF;color:#4F46E5}
+.p-green{background:#ECFDF5;color:#059669}
+.p-amber{background:#FEF3C7;color:#D97706}
+.p-purple{background:#F5F3FF;color:#7C3AED}
+.tool-link{display:block;margin-top:10px;text-align:center;font-size:11px;font-weight:800;padding:6px;border-radius:10px;text-decoration:none;color:#fff;transition:all 0.15s}
+.tl-amber{background:#D97706}.tl-cyan{background:#0891B2}.tl-purple{background:#7C3AED}.tl-green{background:#059669}.tl-blue{background:#4F46E5}
+.tool-link:hover{opacity:0.85;transform:scale(0.97)}
+
+/* TAGS ROW */
+.tags-row{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
+.ktag{display:inline-flex;align-items:center;gap:5px;font-size:12px;font-weight:700;padding:5px 12px;border-radius:100px;border:1.5px solid transparent}
+.kt-blue{background:#EEF2FF;color:#4F46E5;border-color:#C7D2FE}
+.kt-green{background:#ECFDF5;color:#059669;border-color:#A7F3D0}
+.kt-amber{background:#FEF3C7;color:#D97706;border-color:#FDE68A}
+.kt-gray{background:#F1F5F9;color:#64748B;border-color:#CBD5E1}
+.kt-purple{background:#F5F3FF;color:#7C3AED;border-color:#DDD6FE}
+
+/* VIDEOS */
+.vid-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:14px}
+.vid-wrap{border-radius:14px;overflow:hidden;border:2px solid #E2E8F0;background:#000;aspect-ratio:16/9}
+.vid-wrap iframe{width:100%;height:100%;border:none}
+.vid-label{font-size:12px;font-weight:700;color:#64748B;margin-top:6px;text-align:center}
+
+/* RESOURCE LINKS */
+.res-link{display:flex;align-items:center;gap:10px;padding:12px 14px;border-radius:12px;border:1.5px solid #E2E8F0;background:#fff;margin-bottom:8px;text-decoration:none;color:#1E293B;transition:all 0.2s;font-size:13px;font-weight:600}
+.res-link:hover{border-color:#818CF8;background:#EEF2FF;transform:translateX(3px)}
+.res-link i{font-size:16px;color:#4F46E5;flex-shrink:0}
+.res-url{font-size:11px;color:#94A3B8;font-weight:400;margin-top:2px}
+
+/* STAT STRIP */
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:18px}
+.stat{background:#fff;border-radius:14px;padding:14px;border:1.5px solid #E2E8F0;text-align:center}
+.stat-num{font-size:22px;font-weight:900;line-height:1}
+.stat-label{font-size:11px;color:#94A3B8;font-weight:600;margin-top:4px}
+
+/* MODALS */
+.overlay{display:none;position:fixed;inset:0;background:rgba(15,23,42,0.6);z-index:500;align-items:center;justify-content:center;backdrop-filter:blur(4px)}
+.overlay.open{display:flex}
+.modal{background:#fff;border-radius:20px;padding:24px;width:480px;max-width:92vw;border:1.5px solid #E2E8F0;animation:popIn 0.25s ease}
+@keyframes popIn{from{transform:scale(0.92);opacity:0}to{transform:scale(1);opacity:1}}
+.modal-hd{display:flex;align-items:center;justify-content:space-between;margin-bottom:18px}
+.modal-ti{font-size:17px;font-weight:800}
+.modal-x{background:#F1F5F9;border:none;width:30px;height:30px;border-radius:8px;cursor:pointer;font-size:16px;display:flex;align-items:center;justify-content:center;color:#64748B;transition:all 0.15s}
+.modal-x:hover{background:#FEE2E2;color:#DC2626}
+.form-g{margin-bottom:14px}
+.form-l{font-size:12px;font-weight:800;color:#475569;margin-bottom:6px;display:block;letter-spacing:0.04em}
+.form-i{width:100%;padding:10px 12px;border-radius:10px;border:1.5px solid #E2E8F0;font-size:14px;font-family:'Nunito',sans-serif;color:#1E293B;transition:border-color 0.15s;background:#F8FAFC}
+.form-i:focus{outline:none;border-color:#818CF8;background:#fff}
+.form-ta{width:100%;min-height:80px;padding:10px 12px;border-radius:10px;border:1.5px solid #E2E8F0;font-size:14px;font-family:'Nunito',sans-serif;color:#1E293B;resize:vertical;background:#F8FAFC}
+.form-ta:focus{outline:none;border-color:#818CF8;background:#fff}
+.form-sel{width:100%;padding:10px 12px;border-radius:10px;border:1.5px solid #E2E8F0;font-size:14px;font-family:'Nunito',sans-serif;color:#1E293B;background:#F8FAFC}
+.modal-ft{display:flex;gap:8px;justify-content:flex-end;margin-top:6px}
+.mbtn{padding:9px 18px;border-radius:10px;font-size:13px;font-weight:700;font-family:'Nunito',sans-serif;cursor:pointer;border:1.5px solid #E2E8F0;transition:all 0.15s}
+.mbtn-cancel{background:#F1F5F9;color:#64748B}
+.mbtn-cancel:hover{background:#E2E8F0}
+.mbtn-ok{background:linear-gradient(135deg,#4F46E5,#7C3AED);color:#fff;border-color:transparent}
+.mbtn-ok:hover{opacity:0.9;transform:scale(0.98)}
+
+/* TOAST */
+.toast{position:fixed;bottom:20px;right:20px;padding:12px 18px;border-radius:14px;font-size:13px;font-weight:700;display:none;align-items:center;gap:8px;z-index:999;box-shadow:0 8px 24px rgba(0,0,0,0.15);animation:slideUp 0.25s ease}
+.toast.show{display:flex}
+@keyframes slideUp{from{transform:translateY(12px);opacity:0}to{transform:translateY(0);opacity:1}}
+.toast-success{background:linear-gradient(135deg,#059669,#0891B2);color:#fff}
+.toast-del{background:linear-gradient(135deg,#DC2626,#D97706);color:#fff}
+
+.empty{text-align:center;padding:40px 20px;color:#94A3B8}
+.empty i{font-size:48px;margin-bottom:12px;display:block;opacity:0.4}
+.empty p{font-size:14px;font-weight:600}
+
+.collab-badge{display:inline-flex;align-items:center;gap:6px;padding:6px 14px;border-radius:100px;font-size:12px;font-weight:700;margin:4px}
+.cb-realtime{background:#ECFDF5;color:#059669;border:1.5px solid #A7F3D0}
+.cb-cloud{background:#E0F9FF;color:#0891B2;border:1.5px solid #A5F3FC}
+.cb-roles{background:#F5F3FF;color:#7C3AED;border:1.5px solid #DDD6FE}
+.cb-comments{background:#FEF3C7;color:#D97706;border:1.5px solid #FDE68A}
+</style>
+</head>
+<body>
+
+<div class="toast toast-success" id="toast"><i class="ti ti-check"></i><span id="tmsg">Guardado</span></div>
+
+<div class="header">
+  <div class="header-inner">
+    <div class="logo">
+      <div class="logo-icon"><i class="ti ti-books"></i></div>
+      <div>
+        <div class="logo-text">InfoDoc Académico</div>
+        <div class="logo-sub">Búsqueda · Procesadores · Presentaciones</div>
+      </div>
+    </div>
+    <div class="header-btns">
+      <button class="hbtn hbtn-white" onclick="openModal('addSection')"><i class="ti ti-plus"></i>Nueva sección</button>
+      <button class="hbtn hbtn-solid" onclick="toast2('¡Sitio guardado! ✓','success')"><i class="ti ti-device-floppy"></i>Guardar</button>
+    </div>
+  </div>
+  <div class="nav-tabs">
+    <div class="nav-tab active" onclick="goPage('busqueda',this)" id="nt-busqueda"><i class="ti ti-search"></i>Búsqueda de información</div>
+    <div class="nav-tab" onclick="goPage('procesadores',this)" id="nt-procesadores"><i class="ti ti-file-text"></i>Procesadores de texto</div>
+    <div class="nav-tab" onclick="goPage('presentaciones',this)" id="nt-presentaciones"><i class="ti ti-presentation"></i>Presentaciones</div>
+    <div class="nav-tab" onclick="goPage('colaborativo',this)" id="nt-colaborativo"><i class="ti ti-users"></i>Trabajo colaborativo</div>
+  </div>
+</div>
+
+<div class="layout">
+  <!-- SIDEBAR -->
+  <div class="sidebar">
+    <div class="sb-section">
+      <div class="sb-label">Módulos</div>
+      <div class="sb-item active-blue" id="sb-busqueda" onclick="goPage('busqueda',null,this)"><div class="sb-icon ic-blue"><i class="ti ti-search"></i></div>Búsqueda</div>
+      <div class="sb-item" id="sb-procesadores" onclick="goPage('procesadores',null,this)"><div class="sb-icon ic-cyan"><i class="ti ti-file-text"></i></div>Procesadores</div>
+      <div class="sb-item" id="sb-presentaciones" onclick="goPage('presentaciones',null,this)"><div class="sb-icon ic-amber"><i class="ti ti-presentation"></i></div>Presentaciones</div>
+      <div class="sb-item" id="sb-colaborativo" onclick="goPage('colaborativo',null,this)"><div class="sb-icon ic-purple"><i class="ti ti-users"></i></div>Colaborativo</div>
+      <button class="sb-add" onclick="openModal('addPage')"><i class="ti ti-plus" style="font-size:14px"></i>Nueva página</button>
+    </div>
+    <div class="sb-section">
+      <div class="sb-label">Bases de datos</div>
+      <div class="sb-item" onclick="openLink('https://scholar.google.com')"><div class="sb-icon ic-blue"><i class="ti ti-brand-google"></i></div>Google Académico</div>
+      <div class="sb-item" onclick="openLink('https://www.latindex.org')"><div class="sb-icon ic-green"><i class="ti ti-database"></i></div>Latindex</div>
+      <div class="sb-item" onclick="openLink('https://www.scielo.org')"><div class="sb-icon ic-cyan"><i class="ti ti-leaf"></i></div>SciELO</div>
+      <div class="sb-item" onclick="openLink('https://www.scopus.com')"><div class="sb-icon ic-purple"><i class="ti ti-telescope"></i></div>Scopus</div>
+    </div>
+    <div class="sb-section">
+      <div class="sb-label">Agregar contenido</div>
+      <div class="sb-item" onclick="openModal('addResource')"><div class="sb-icon ic-blue"><i class="ti ti-link"></i></div>Enlace / recurso</div>
+      <div class="sb-item" onclick="openModal('addVideo')"><div class="sb-icon ic-red"><i class="ti ti-video"></i></div>Video YouTube</div>
+      <div class="sb-item" onclick="openModal('addBlock')"><div class="sb-icon ic-amber"><i class="ti ti-layout-cards"></i></div>Bloque de texto</div>
+    </div>
+  </div>
+
+  <!-- MAIN CONTENT -->
+  <div class="content" id="contentArea">
+
+    <!-- ======= PÁGINA: BÚSQUEDA ======= -->
+    <div class="page active" id="page-busqueda">
+      <div class="hero hero-blue">
+        <div class="hero-deco"></div><div class="hero-deco2"></div>
+        <div class="hero-badge">MÓDULO 1 · BÚSQUEDA ACADÉMICA</div>
+        <div class="hero-title" contenteditable="true" style="outline:none" spellcheck="false">Estrategia de búsqueda de información</div>
+        <div class="hero-desc" contenteditable="true" style="outline:none" spellcheck="false">Aprende a establecer el nivel y cobertura de la búsqueda, seleccionar fuentes confiables y elaborar estrategias efectivas con operadores booleanos.</div>
+      </div>
+
+      <div class="stats">
+        <div class="stat"><div class="stat-num" style="color:#4F46E5">4</div><div class="stat-label">Bases de datos</div></div>
+        <div class="stat"><div class="stat-num" style="color:#059669">3</div><div class="stat-label">Operadores booleanos</div></div>
+        <div class="stat"><div class="stat-num" style="color:#D97706">5</div><div class="stat-label">Pasos clave</div></div>
+      </div>
+
+      <div class="block" id="blk-niveles">
+        <div class="block-acts">
+          <button class="act-btn act-edit" onclick="focusEdit('blk-niveles')"><i class="ti ti-edit"></i></button>
+          <button class="act-btn act-del" onclick="delBlock('blk-niveles')"><i class="ti ti-trash"></i></button>
+        </div>
+        <span class="block-tag tag-blue"><i class="ti ti-target"></i>PASOS DE LA BÚSQUEDA</span>
+        <div class="block-title" contenteditable="true" style="outline:none" spellcheck="false">Nivel y cobertura de la búsqueda</div>
+        <div class="block-body" contenteditable="true" style="outline:none" spellcheck="false">Antes de buscar, define el <strong>nivel de profundidad</strong> (introductorio, intermedio, especializado) y la <strong>cobertura temática y temporal</strong>. Esto determina las fuentes y operadores que usarás.</div>
+        <div class="steps">
+          <div class="step"><span class="step-n sn-blue">1</span><span class="step-text">Define el <strong>tema central</strong> y sus conceptos clave sinónimos.</span></div>
+          <div class="step"><span class="step-n sn-blue">2</span><span class="step-text">Establece el <strong>rango de años</strong> de publicación (últimos 5, 10 o más).</span></div>
+          <div class="step"><span class="step-n sn-blue">3</span><span class="step-text">Decide el <strong>idioma</strong> de los documentos a incluir.</span></div>
+          <div class="step"><span class="step-n sn-blue">4</span><span class="step-text">Identifica el <strong>tipo de documento</strong>: artículo, tesis, libro, reporte.</span></div>
+          <div class="step"><span class="step-n sn-blue">5</span><span class="step-text">Selecciona la <strong>base de datos</strong> más adecuada para tu disciplina.</span></div>
+        </div>
+      </div>
+
+      <div class="block" id="blk-fuentes">
+        <div class="block-acts">
+          <button class="act-btn act-del" onclick="delBlock('blk-fuentes')"><i class="ti ti-trash"></i></button>
+        </div>
+        <span class="block-tag tag-cyan"><i class="ti ti-database"></i>FUENTES ACADÉMICAS</span>
+        <div class="block-title" contenteditable="true" style="outline:none" spellcheck="false">Bases de datos para la búsqueda</div>
+        <div class="block-body" contenteditable="true" style="outline:none" spellcheck="false">Selecciona la fuente según el rigor académico y la disponibilidad de acceso:</div>
+        <div class="src-grid">
+          <a href="https://scholar.google.com" class="src-card sc-blue">
+            <div class="src-ico sic-blue"><i class="ti ti-brand-google"></i></div>
+            <div class="src-name" style="color:#4F46E5">Google Académico</div>
+            <div class="src-desc">Motor de búsqueda de literatura académica multidisciplinar. Gratuito y de amplio alcance.</div>
+            <span class="src-link sl-blue"><i class="ti ti-external-link"></i>Abrir</span>
+          </a>
+          <a href="https://www.latindex.org" class="src-card sc-cyan">
+            <div class="src-ico sic-cyan"><i class="ti ti-database"></i></div>
+            <div class="src-name" style="color:#0891B2">Latindex</div>
+            <div class="src-desc">Sistema regional de información sobre revistas científicas de Iberoamérica.</div>
+            <span class="src-link sl-cyan"><i class="ti ti-external-link"></i>Abrir</span>
+          </a>
+          <a href="https://www.scielo.org" class="src-card sc-green">
+            <div class="src-ico sic-green"><i class="ti ti-leaf"></i></div>
+            <div class="src-name" style="color:#059669">SciELO</div>
+            <div class="src-desc">Biblioteca electrónica de revistas científicas de acceso abierto en América Latina.</div>
+            <span class="src-link sl-green"><i class="ti ti-external-link"></i>Abrir</span>
+          </a>
+          <a href="https://www.scopus.com" class="src-card sc-purple">
+            <div class="src-ico sic-purple"><i class="ti ti-telescope"></i></div>
+            <div class="src-name" style="color:#7C3AED">Scopus</div>
+            <div class="src-desc">Base de datos bibliográfica de literatura científica revisada por pares, de Elsevier.</div>
+            <span class="src-link sl-purple"><i class="ti ti-external-link"></i>Abrir</span>
+          </a>
+        </div>
+      </div>
+
+      <div class="block" id="blk-operadores">
+        <div class="block-acts">
+          <button class="act-btn act-del" onclick="delBlock('blk-operadores')"><i class="ti ti-trash"></i></button>
+        </div>
+        <span class="block-tag tag-amber"><i class="ti ti-code"></i>OPERADORES BOOLEANOS</span>
+        <div class="block-title" contenteditable="true" style="outline:none" spellcheck="false">Elaboración de la estrategia de búsqueda</div>
+        <div class="block-body" contenteditable="true" style="outline:none" spellcheck="false">Combina operadores booleanos con términos clave para refinar tus resultados:</div>
+        <div class="tags-row">
+          <span class="ktag kt-blue"><i class="ti ti-arrows-intersect"></i>AND → restringe</span>
+          <span class="ktag kt-green"><i class="ti ti-arrows-split"></i>OR → amplía</span>
+          <span class="ktag kt-amber"><i class="ti ti-circle-minus"></i>NOT → excluye</span>
+          <span class="ktag kt-gray">"comillas" → frase exacta</span>
+          <span class="ktag kt-purple">* → truncamiento</span>
+          <span class="ktag kt-gray">(paréntesis) → agrupación</span>
+        </div>
+      </div>
+
+      <div class="block" id="blk-vid-bus">
+        <div class="block-acts"><button class="act-btn act-del" onclick="delBlock('blk-vid-bus')"><i class="ti ti-trash"></i></button></div>
+        <span class="block-tag tag-red"><i class="ti ti-brand-youtube"></i>VIDEOS TUTORIALES</span>
+        <div class="block-title" contenteditable="true" style="outline:none" spellcheck="false">Tutoriales: Búsqueda académica</div>
+        <div class="vid-grid">
+          <div><div class="vid-wrap"><iframe src="https://www.youtube.com/embed/i4YS8aDpBQE" allowfullscreen></iframe></div><div class="vid-label">Tutorial Google Académico</div></div>
+          <div><div class="vid-wrap"><iframe src="https://www.youtube.com/embed/DpWFwbI3YOw" allowfullscreen></iframe></div><div class="vid-label">Operadores booleanos</div></div>
+        </div>
+      </div>
+      <div id="dyn-busqueda"></div>
+    </div>
+
+    <!-- ======= PÁGINA: PROCESADORES ======= -->
+    <div class="page" id="page-procesadores">
+      <div class="hero hero-cyan">
+        <div class="hero-deco"></div><div class="hero-deco2"></div>
+        <div class="hero-badge">MÓDULO 2 · PROCESADORES DE TEXTO</div>
+        <div class="hero-title" contenteditable="true" style="outline:none" spellcheck="false">Generalidades y aplicaciones profesionales</div>
+        <div class="hero-desc" contenteditable="true" style="outline:none" spellcheck="false">Conoce las herramientas más usadas para crear, editar y formatear documentos en contextos académicos y laborales.</div>
+      </div>
+
+      <div class="block" id="blk-pt-tools">
+        <div class="block-acts"><button class="act-btn act-del" onclick="delBlock('blk-pt-tools')"><i class="ti ti-trash"></i></button></div>
+        <span class="block-tag tag-cyan"><i class="ti ti-apps"></i>HERRAMIENTAS PRINCIPALES</span>
+        <div class="block-title" contenteditable="true" style="outline:none" spellcheck="false">Los procesadores de texto más usados</div>
+        <div class="block-body" contenteditable="true" style="outline:none" spellcheck="false">Un procesador de texto permite crear, editar, formatear, guardar e imprimir documentos. Los más utilizados son:</div>
+        <div class="tool-grid">
+          <div class="tool-card tc-word">
+            <div class="tool-icon">📝</div>
+            <div class="tool-name" style="color:#4F46E5">Microsoft Word</div>
+            <div class="tool-desc">Estándar global. Formato avanzado, macros y combinación de correspondencia.</div>
+            <div class="tool-tags"><span class="pill p-blue">Offline</span><span class="pill p-green">Completo</span></div>
+            <a href="https://microsoft.com/word" class="tool-link tl-blue">Visitar sitio</a>
+          </div>
+          <div class="tool-card tc-gdocs">
+            <div class="tool-icon">📄</div>
+            <div class="tool-name" style="color:#059669">Google Docs</div>
+            <div class="tool-desc">Basado en la nube. Colaboración en tiempo real sin instalación requerida.</div>
+            <div class="tool-tags"><span class="pill p-green">Gratis</span><span class="pill p-blue">En línea</span></div>
+            <a href="https://docs.google.com" class="tool-link tl-green">Visitar sitio</a>
+          </div>
+          <div class="tool-card tc-libre">
+            <div class="tool-icon">📃</div>
+            <div class="tool-name" style="color:#DC2626">LibreOffice Writer</div>
+            <div class="tool-desc">Open source. Alta compatibilidad con .docx y .odt. Sin costo de licencia.</div>
+            <div class="tool-tags"><span class="pill p-green">Open source</span><span class="pill p-amber">Gratuito</span></div>
+            <a href="https://www.libreoffice.org" class="tool-link" style="background:#DC2626">Visitar sitio</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="block" id="blk-pt-usos">
+        <div class="block-acts"><button class="act-btn act-del" onclick="delBlock('blk-pt-usos')"><i class="ti ti-trash"></i></button></div>
+        <span class="block-tag tag-green"><i class="ti ti-briefcase"></i>APLICACIONES PROFESIONALES</span>
+        <div class="block-title" contenteditable="true" style="outline:none" spellcheck="false">Usos en el ámbito profesional</div>
+        <div class="steps">
+          <div class="step"><span class="step-n sn-cyan">①</span><span class="step-text"><strong>Redacción académica:</strong> tesis, artículos, informes con normas APA/ISO/Vancouver.</span></div>
+          <div class="step"><span class="step-n sn-cyan">②</span><span class="step-text"><strong>Documentación empresarial:</strong> contratos, memorandos, cartas y oficios formales.</span></div>
+          <div class="step"><span class="step-n sn-cyan">③</span><span class="step-text"><strong>Plantillas y formularios:</strong> documentos estandarizados y documentos maestros.</span></div>
+          <div class="step"><span class="step-n sn-cyan">④</span><span class="step-text"><strong>Combinación de correspondencia:</strong> generación masiva de documentos personalizados.</span></div>
+          <div class="step"><span class="step-n sn-cyan">⑤</span><span class="step-text"><strong>Control de versiones:</strong> seguimiento de cambios y comentarios colaborativos.</span></div>
+        </div>
+      </div>
+
+      <div class="block" id="blk-vid-pt">
+        <div class="block-acts"><button class="act-btn act-del" onclick="delBlock('blk-vid-pt')"><i class="ti ti-trash"></i></button></div>
+        <span class="block-tag tag-red"><i class="ti ti-brand-youtube"></i>VIDEOS TUTORIALES</span>
+        <div class="block-title" contenteditable="true" style="outline:none" spellcheck="false">Aprende Word y Google Docs</div>
+        <div class="vid-grid">
+          <div><div class="vid-wrap"><iframe src="https://www.youtube.com/embed/5MMOOH_JrMI" allowfullscreen></iframe></div><div class="vid-label">Word avanzado para uso profesional</div></div>
+          <div><div class="vid-wrap"><iframe src="https://www.youtube.com/embed/J3oPCzfxzSM" allowfullscreen></iframe></div><div class="vid-label">Google Docs: colaboración en tiempo real</div></div>
+        </div>
+      </div>
+      <div id="dyn-procesadores"></div>
+    </div>
+
+    <!-- ======= PÁGINA: PRESENTACIONES ======= -->
+    <div class="page" id="page-presentaciones">
+      <div class="hero hero-amber">
+        <div class="hero-deco"></div><div class="hero-deco2"></div>
+        <div class="hero-badge">MÓDULO 3 · PRESENTACIONES</div>
+        <div class="hero-title" contenteditable="true" style="outline:none" spellcheck="false">Transmisión de información visual</div>
+        <div class="hero-desc" contenteditable="true" style="outline:none" spellcheck="false">Usa PowerPoint, Prezi y Canva para crear presentaciones impactantes. Aprende cuándo y cómo aplicar cada herramienta.</div>
+      </div>
+
+      <div class="block" id="blk-pres-usos">
+        <div class="block-acts"><button class="act-btn act-del" onclick="delBlock('blk-pres-usos')"><i class="ti ti-trash"></i></button></div>
+        <span class="block-tag tag-amber"><i class="ti ti-presentation"></i>¿PARA QUÉ SIRVEN?</span>
+        <div class="block-title" contenteditable="true" style="outline:none" spellcheck="false">Usos de las presentaciones</div>
+        <div class="block-body" contenteditable="true" style="outline:none" spellcheck="false">Las presentaciones organizan y transmiten información de forma visual y estructurada. Se aplican en exposiciones académicas, reuniones de negocios, conferencias, capacitaciones y marketing digital.</div>
+        <div class="tags-row">
+          <span class="ktag kt-blue"><i class="ti ti-school"></i>Exposiciones académicas</span>
+          <span class="ktag kt-green"><i class="ti ti-building"></i>Reuniones de negocio</span>
+          <span class="ktag kt-amber"><i class="ti ti-speakerphone"></i>Conferencias</span>
+          <span class="ktag kt-purple"><i class="ti ti-device-desktop"></i>Marketing digital</span>
+        </div>
+      </div>
+
+      <div class="block" id="blk-pres-tools">
+        <div class="block-acts"><button class="act-btn act-del" onclick="delBlock('blk-pres-tools')"><i class="ti ti-trash"></i></button></div>
+        <span class="block-tag tag-purple"><i class="ti ti-apps"></i>HERRAMIENTAS</span>
+        <div class="block-title" contenteditable="true" style="outline:none" spellcheck="false">PowerPoint, Prezi y Canva</div>
+        <div class="tool-grid">
+          <div class="tool-card tc-ppt">
+            <div class="tool-icon">📊</div>
+            <div class="tool-name" style="color:#D97706">PowerPoint</div>
+            <div class="tool-desc">Diapositivas lineales con animaciones, gráficos y multimedia integrado. El estándar corporativo.</div>
+            <div class="tool-tags"><span class="pill p-amber">Formal</span><span class="pill p-blue">Offline</span></div>
+            <a href="https://microsoft.com/powerpoint" class="tool-link tl-amber">Visitar sitio</a>
+          </div>
+          <div class="tool-card tc-prezi">
+            <div class="tool-icon">🔄</div>
+            <div class="tool-name" style="color:#0891B2">Prezi</div>
+            <div class="tool-desc">Presentaciones no lineales con zoom dinámico. Ideal para narrativas visuales impactantes.</div>
+            <div class="tool-tags"><span class="pill p-blue">Dinámico</span><span class="pill p-green">Online</span></div>
+            <a href="https://prezi.com" class="tool-link tl-cyan">Visitar sitio</a>
+          </div>
+          <div class="tool-card tc-canva">
+            <div class="tool-icon">🎨</div>
+            <div class="tool-name" style="color:#7C3AED">Canva</div>
+            <div class="tool-desc">Diseño gráfico con miles de plantillas profesionales. Exporta en PDF, PPT o comparte en línea.</div>
+            <div class="tool-tags"><span class="pill p-purple">Plantillas</span><span class="pill p-green">Gratis</span></div>
+            <a href="https://canva.com" class="tool-link tl-purple">Visitar sitio</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="block" id="blk-vid-pres">
+        <div class="block-acts"><button class="act-btn act-del" onclick="delBlock('blk-vid-pres')"><i class="ti ti-trash"></i></button></div>
+        <span class="block-tag tag-red"><i class="ti ti-brand-youtube"></i>VIDEOS TUTORIALES</span>
+        <div class="block-title" contenteditable="true" style="outline:none" spellcheck="false">Tutoriales de presentaciones</div>
+        <div class="vid-grid">
+          <div><div class="vid-wrap"><iframe src="https://www.youtube.com/embed/O2dp7PYWG3o" allowfullscreen></iframe></div><div class="vid-label">PowerPoint: trucos y animaciones</div></div>
+          <div><div class="vid-wrap"><iframe src="https://www.youtube.com/embed/36Pb8EiyDTg" allowfullscreen></iframe></div><div class="vid-label">Canva para presentaciones profesionales</div></div>
+        </div>
+      </div>
+      <div id="dyn-presentaciones"></div>
+    </div>
+
+    <!-- ======= PÁGINA: COLABORATIVO ======= -->
+    <div class="page" id="page-colaborativo">
+      <div class="hero hero-purple">
+        <div class="hero-deco"></div><div class="hero-deco2"></div>
+        <div class="hero-badge">MÓDULO 4 · TRABAJO COLABORATIVO</div>
+        <div class="hero-title" contenteditable="true" style="outline:none" spellcheck="false">Presentaciones con trabajo colaborativo</div>
+        <div class="hero-desc" contenteditable="true" style="outline:none" spellcheck="false">Descubre cómo editar presentaciones en equipo, en tiempo real, con control de versiones, comentarios y roles de acceso.</div>
+      </div>
+
+      <div class="block" id="blk-colab-que">
+        <div class="block-acts"><button class="act-btn act-del" onclick="delBlock('blk-colab-que')"><i class="ti ti-trash"></i></button></div>
+        <span class="block-tag tag-purple"><i class="ti ti-users"></i>¿QUÉ ES?</span>
+        <div class="block-title" contenteditable="true" style="outline:none" spellcheck="false">Trabajo colaborativo en presentaciones</div>
+        <div class="block-body" contenteditable="true" style="outline:none" spellcheck="false">El trabajo colaborativo permite que varios usuarios editen simultáneamente el mismo archivo desde distintos dispositivos. Las plataformas modernas sincronizan cambios en tiempo real y gestionan roles y permisos.</div>
+        <div class="tags-row" style="margin-top:12px">
+          <span class="collab-badge cb-realtime"><i class="ti ti-live-photo"></i>Tiempo real</span>
+          <span class="collab-badge cb-cloud"><i class="ti ti-cloud"></i>En la nube</span>
+          <span class="collab-badge cb-roles"><i class="ti ti-shield-lock"></i>Roles y permisos</span>
+          <span class="collab-badge cb-comments"><i class="ti ti-message-dots"></i>Comentarios</span>
+        </div>
+      </div>
+
+      <div class="block" id="blk-colab-plats">
+        <div class="block-acts"><button class="act-btn act-del" onclick="delBlock('blk-colab-plats')"><i class="ti ti-trash"></i></button></div>
+        <span class="block-tag tag-green"><i class="ti ti-apps"></i>PLATAFORMAS COLABORATIVAS</span>
+        <div class="block-title" contenteditable="true" style="outline:none" spellcheck="false">Herramientas para el trabajo en equipo</div>
+        <div class="tool-grid">
+          <div class="tool-card tc-google">
+            <div class="tool-icon">📑</div>
+            <div class="tool-name" style="color:#059669">Google Slides</div>
+            <div class="tool-desc">Coedición en tiempo real. Control de acceso por correo. Comentarios y sugerencias.</div>
+            <div class="tool-tags"><span class="pill p-green">Tiempo real</span><span class="pill p-blue">Gratis</span></div>
+            <a href="https://slides.google.com" class="tool-link tl-green">Abrir</a>
+          </div>
+          <div class="tool-card tc-ms">
+            <div class="tool-icon">💼</div>
+            <div class="tool-name" style="color:#4F46E5">PowerPoint Online</div>
+            <div class="tool-desc">Coautoría en tiempo real desde Microsoft 365. Compatible con escritorio y móvil.</div>
+            <div class="tool-tags"><span class="pill p-blue">Microsoft 365</span><span class="pill p-green">Coautoría</span></div>
+            <a href="https://office.com" class="tool-link tl-blue">Abrir</a>
+          </div>
+          <div class="tool-card tc-canva">
+            <div class="tool-icon">👥</div>
+            <div class="tool-name" style="color:#7C3AED">Canva for Teams</div>
+            <div class="tool-desc">Carpetas de equipo compartidas, comentarios, aprobaciones y control de marca.</div>
+            <div class="tool-tags"><span class="pill p-purple">Equipos</span><span class="pill p-amber">Aprobaciones</span></div>
+            <a href="https://canva.com/teams" class="tool-link tl-purple">Abrir</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="block" id="blk-vid-colab">
+        <div class="block-acts"><button class="act-btn act-del" onclick="delBlock('blk-vid-colab')"><i class="ti ti-trash"></i></button></div>
+        <span class="block-tag tag-red"><i class="ti ti-brand-youtube"></i>VIDEOS TUTORIALES</span>
+        <div class="block-title" contenteditable="true" style="outline:none" spellcheck="false">Colaboración en tiempo real</div>
+        <div class="vid-grid">
+          <div><div class="vid-wrap"><iframe src="https://www.youtube.com/embed/Gdl7pMm1U0E" allowfullscreen></iframe></div><div class="vid-label">Google Slides: trabajo en equipo</div></div>
+          <div><div class="vid-wrap"><iframe src="https://www.youtube.com/embed/SH6SN8aMBDU" allowfullscreen></iframe></div><div class="vid-label">PowerPoint 365: coautoría</div></div>
+        </div>
+      </div>
+      <div id="dyn-colaborativo"></div>
+    </div>
+
+  </div><!-- end contentArea -->
+</div><!-- end layout -->
+
+<!-- MODALS -->
+<div class="overlay" id="ov-addSection">
+  <div class="modal">
+    <div class="modal-hd"><div class="modal-ti">✨ Nueva sección</div><button class="modal-x" onclick="closeM('addSection')"><i class="ti ti-x"></i></button></div>
+    <div class="form-g"><label class="form-l">TÍTULO</label><input class="form-i" id="i-st" placeholder="Ej: Recursos adicionales"/></div>
+    <div class="form-g"><label class="form-l">CONTENIDO</label><textarea class="form-ta" id="i-sb" placeholder="Escribe el texto de esta sección..."></textarea></div>
+    <div class="form-g"><label class="form-l">PÁGINA DESTINO</label><select class="form-sel" id="i-sp"><option value="busqueda">Búsqueda de información</option><option value="procesadores">Procesadores de texto</option><option value="presentaciones">Presentaciones</option><option value="colaborativo">Trabajo colaborativo</option></select></div>
+    <div class="modal-ft"><button class="mbtn mbtn-cancel" onclick="closeM('addSection')">Cancelar</button><button class="mbtn mbtn-ok" onclick="doSection()">Agregar sección ✓</button></div>
+  </div>
+</div>
+
+<div class="overlay" id="ov-addResource">
+  <div class="modal">
+    <div class="modal-hd"><div class="modal-ti">🔗 Agregar enlace</div><button class="modal-x" onclick="closeM('addResource')"><i class="ti ti-x"></i></button></div>
+    <div class="form-g"><label class="form-l">NOMBRE DEL ENLACE</label><input class="form-i" id="i-rn" placeholder="Ej: Manual APA 7ma edición"/></div>
+    <div class="form-g"><label class="form-l">URL</label><input class="form-i" id="i-ru" placeholder="https://..."/></div>
+    <div class="form-g"><label class="form-l">PÁGINA DESTINO</label><select class="form-sel" id="i-rp"><option value="busqueda">Búsqueda de información</option><option value="procesadores">Procesadores de texto</option><option value="presentaciones">Presentaciones</option><option value="colaborativo">Trabajo colaborativo</option></select></div>
+    <div class="modal-ft"><button class="mbtn mbtn-cancel" onclick="closeM('addResource')">Cancelar</button><button class="mbtn mbtn-ok" onclick="doResource()">Agregar enlace ✓</button></div>
+  </div>
+</div>
+
+<div class="overlay" id="ov-addVideo">
+  <div class="modal">
+    <div class="modal-hd"><div class="modal-ti">🎬 Agregar video YouTube</div><button class="modal-x" onclick="closeM('addVideo')"><i class="ti ti-x"></i></button></div>
+    <div class="form-g"><label class="form-l">TÍTULO DEL VIDEO</label><input class="form-i" id="i-vt" placeholder="Ej: Tutorial de Scopus"/></div>
+    <div class="form-g"><label class="form-l">URL DE YOUTUBE</label><input class="form-i" id="i-vu" placeholder="https://www.youtube.com/watch?v=..."/></div>
+    <div class="form-g"><label class="form-l">PÁGINA DESTINO</label><select class="form-sel" id="i-vp"><option value="busqueda">Búsqueda de información</option><option value="procesadores">Procesadores de texto</option><option value="presentaciones">Presentaciones</option><option value="colaborativo">Trabajo colaborativo</option></select></div>
+    <div class="modal-ft"><button class="mbtn mbtn-cancel" onclick="closeM('addVideo')">Cancelar</button><button class="mbtn mbtn-ok" onclick="doVideo()">Agregar video ✓</button></div>
+  </div>
+</div>
+
+<div class="overlay" id="ov-addPage">
+  <div class="modal">
+    <div class="modal-hd"><div class="modal-ti">📄 Nueva página</div><button class="modal-x" onclick="closeM('addPage')"><i class="ti ti-x"></i></button></div>
+    <div class="form-g"><label class="form-l">NOMBRE DE LA PÁGINA</label><input class="form-i" id="i-pgn" placeholder="Ej: Recursos complementarios"/></div>
+    <div class="form-g"><label class="form-l">DESCRIPCIÓN</label><input class="form-i" id="i-pgd" placeholder="Breve descripción"/></div>
+    <div class="modal-ft"><button class="mbtn mbtn-cancel" onclick="closeM('addPage')">Cancelar</button><button class="mbtn mbtn-ok" onclick="doPage()">Crear página ✓</button></div>
+  </div>
+</div>
+
+<div class="overlay" id="ov-addBlock">
+  <div class="modal">
+    <div class="modal-hd"><div class="modal-ti">📦 Agregar bloque</div><button class="modal-x" onclick="closeM('addBlock')"><i class="ti ti-x"></i></button></div>
+    <div class="form-g"><label class="form-l">TÍTULO</label><input class="form-i" id="i-blt" placeholder="Título del bloque"/></div>
+    <div class="form-g"><label class="form-l">CONTENIDO</label><textarea class="form-ta" id="i-blb" placeholder="Escribe el contenido aquí..."></textarea></div>
+    <div class="form-g"><label class="form-l">PÁGINA DESTINO</label><select class="form-sel" id="i-blp"><option value="busqueda">Búsqueda de información</option><option value="procesadores">Procesadores de texto</option><option value="presentaciones">Presentaciones</option><option value="colaborativo">Trabajo colaborativo</option></select></div>
+    <div class="modal-ft"><button class="mbtn mbtn-cancel" onclick="closeM('addBlock')">Cancelar</button><button class="mbtn mbtn-ok" onclick="doBlock()">Agregar ✓</button></div>
+  </div>
+</div>
+
+<script>
+let cnt=200;
+let curPage='busqueda';
+
+const heroColors={busqueda:'hero-blue',procesadores:'hero-cyan',presentaciones:'hero-amber',colaborativo:'hero-purple'};
+const sbActives={busqueda:'active-blue',procesadores:'active-cyan',presentaciones:'active-amber',colaborativo:'active-purple'};
+
+function goPage(pg,navEl,sbEl){
+  document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+  const p=document.getElementById('page-'+pg);
+  if(p) p.classList.add('active');
+  curPage=pg;
+  document.querySelectorAll('.nav-tab').forEach(t=>t.classList.remove('active'));
+  if(navEl) navEl.classList.add('active');
+  else{const nt=document.getElementById('nt-'+pg); if(nt) nt.classList.add('active');}
+  document.querySelectorAll('.sb-item[id^="sb-"]').forEach(s=>s.className=s.className.replace(/active-\w+/,'').trim()+' sb-item');
+  if(sbEl){document.querySelectorAll('.sb-item').forEach(s=>{s.className=s.className.replace(/active-\w+/g,'').trim()});sbEl.classList.add(sbActives[pg]||'active-blue');}
+  else{const si=document.getElementById('sb-'+pg);if(si){document.querySelectorAll('.sb-item').forEach(s=>{s.className=s.className.replace(/active-\w+/g,'').trim()});si.classList.add(sbActives[pg]||'active-blue');}}
+}
+
+function openModal(id){document.getElementById('ov-'+id).classList.add('open');}
+function closeM(id){document.getElementById('ov-'+id).classList.remove('open');}
+
+function toast2(msg,type){
+  const t=document.getElementById('toast');
+  document.getElementById('tmsg').textContent=msg;
+  t.className='toast show toast-'+(type||'success');
+  setTimeout(()=>{t.classList.remove('show');},2800);
+}
+
+function delBlock(id){
+  const el=document.getElementById(id);
+  if(!el) return;
+  el.style.transition='all 0.25s';
+  el.style.opacity='0';el.style.transform='scale(0.95)';
+  setTimeout(()=>el.remove(),250);
+  toast2('Bloque eliminado','del');
+}
+
+function focusEdit(id){
+  const el=document.getElementById(id);
+  if(!el) return;
+  const t=el.querySelector('.block-title');
+  if(t){t.focus();const r=document.createRange();r.selectNodeContents(t);const s=window.getSelection();s.removeAllRanges();s.addRange(r);}
+  toast2('Haz clic en cualquier texto para editarlo');
+}
+
+function mkBlock(id,tag,tagClass,title,bodyHTML){
+  return `<div class="block" id="${id}">
+    <div class="block-acts">
+      <button class="act-btn act-edit" onclick="focusEdit('${id}')"><i class="ti ti-edit"></i></button>
+      <button class="act-btn act-del" onclick="delBlock('${id}')"><i class="ti ti-trash"></i></button>
+    </div>
+    <span class="block-tag ${tagClass}"><i class="ti ti-file-text"></i>${tag}</span>
+    <div class="block-title" contenteditable="true" style="outline:none" spellcheck="false">${title}</div>
+    <div class="block-body" contenteditable="true" style="outline:none" spellcheck="false">${bodyHTML}</div>
+  </div>`;
+}
+
+function doSection(){
+  const t=document.getElementById('i-st').value.trim();
+  const b=document.getElementById('i-sb').value.trim();
+  const pg=document.getElementById('i-sp').value;
+  if(!t) return toast2('Ingresa un título','del');
+  const id='blk-s'+cnt++;
+  const html=mkBlock(id,'NUEVA SECCIÓN','tag-blue',t,b||'Contenido editable. Haz clic para modificar.');
+  document.getElementById('dyn-'+pg).insertAdjacentHTML('beforeend',html);
+  closeM('addSection');
+  document.getElementById('i-st').value='';document.getElementById('i-sb').value='';
+  goPage(pg,null,null);toast2('Sección agregada correctamente ✨');
+}
+
+function doResource(){
+  const n=document.getElementById('i-rn').value.trim();
+  const u=document.getElementById('i-ru').value.trim();
+  const pg=document.getElementById('i-rp').value;
+  if(!n||!u) return toast2('Completa nombre y URL','del');
+  const id='blk-r'+cnt++;
+  const html=`<div class="block" id="${id}">
+    <div class="block-acts"><button class="act-btn act-del" onclick="delBlock('${id}')"><i class="ti ti-trash"></i></button></div>
+    <span class="block-tag tag-blue"><i class="ti ti-link"></i>ENLACE</span>
+    <div class="block-title" contenteditable="true" style="outline:none" spellcheck="false">${n}</div>
+    <a href="${u}" class="res-link"><i class="ti ti-external-link"></i><div><div>${n}</div><div class="res-url">${u}</div></div></a>
+  </div>`;
+  document.getElementById('dyn-'+pg).insertAdjacentHTML('beforeend',html);
+  closeM('addResource');document.getElementById('i-rn').value='';document.getElementById('i-ru').value='';
+  goPage(pg,null,null);toast2('Enlace agregado 🔗');
+}
+
+function doVideo(){
+  const t=document.getElementById('i-vt').value.trim();
+  const u=document.getElementById('i-vu').value.trim();
+  const pg=document.getElementById('i-vp').value;
+  if(!t||!u) return toast2('Completa título y URL','del');
+  let em=u;const m=u.match(/(?:v=|youtu\.be\/)([a-zA-Z0-9_-]{11})/);
+  if(m) em='https://www.youtube.com/embed/'+m[1];
+  const id='blk-v'+cnt++;
+  const html=`<div class="block" id="${id}">
+    <div class="block-acts"><button class="act-btn act-del" onclick="delBlock('${id}')"><i class="ti ti-trash"></i></button></div>
+    <span class="block-tag tag-red"><i class="ti ti-brand-youtube"></i>VIDEO</span>
+    <div class="block-title" contenteditable="true" style="outline:none" spellcheck="false">${t}</div>
+    <div class="vid-wrap"><iframe src="${em}" allowfullscreen></iframe></div>
+  </div>`;
+  document.getElementById('dyn-'+pg).insertAdjacentHTML('beforeend',html);
+  closeM('addVideo');document.getElementById('i-vt').value='';document.getElementById('i-vu').value='';
+  goPage(pg,null,null);toast2('Video agregado 🎬');
+}
+
+function doBlock(){
+  const t=document.getElementById('i-blt').value.trim();
+  const b=document.getElementById('i-blb').value.trim();
+  const pg=document.getElementById('i-blp').value;
+  if(!t) return toast2('Ingresa un título','del');
+  const id='blk-g'+cnt++;
+  const html=mkBlock(id,'CONTENIDO','tag-amber',t,b||'Haz clic para editar este bloque.');
+  document.getElementById('dyn-'+pg).insertAdjacentHTML('beforeend',html);
+  closeM('addBlock');document.getElementById('i-blt').value='';document.getElementById('i-blb').value='';
+  goPage(pg,null,null);toast2('Bloque agregado 📦');
+}
+
+function doPage(){
+  const n=document.getElementById('i-pgn').value.trim();
+  const d=document.getElementById('i-pgd').value.trim();
+  if(!n) return toast2('Ingresa un nombre','del');
+  const pgId='page-dyn'+cnt;
+  const sbId='sb-dyn'+cnt;
+  cnt++;
+  const navBar=document.querySelector('.nav-tabs');
+  const nt=document.createElement('div');
+  nt.className='nav-tab';nt.innerHTML=`<i class="ti ti-file"></i>${n}`;
+  nt.setAttribute('onclick',`goPage('${pgId}',this)`);
+  navBar.appendChild(nt);
+  const sb=document.querySelector('.sb-section');
+  const si=document.createElement('div');
+  si.className='sb-item';si.id=sbId;
+  si.innerHTML=`<div class="sb-icon ic-blue"><i class="ti ti-file"></i></div>${n}`;
+  si.setAttribute('onclick',`goPage('${pgId}',null,this)`);
+  sb.insertBefore(si,sb.querySelector('.sb-add'));
+  const ca=document.getElementById('contentArea');
+  const np=document.createElement('div');
+  np.className='page';np.id=pgId;
+  np.innerHTML=`<div class="hero hero-blue"><div class="hero-deco"></div><div class="hero-badge">NUEVA PÁGINA</div>
+    <div class="hero-title" contenteditable="true" style="outline:none" spellcheck="false">${n}</div>
+    <div class="hero-desc" contenteditable="true" style="outline:none" spellcheck="false">${d||'Descripción editable de la página.'}</div></div>
+    <div id="dyn-${pgId}"><div class="empty"><i class="ti ti-layout-cards"></i><p>Usa el panel lateral para agregar secciones, enlaces o videos.</p></div></div>`;
+  ca.appendChild(np);
+  closeM('addPage');document.getElementById('i-pgn').value='';document.getElementById('i-pgd').value='';
+  goPage(pgId,nt,si);toast2('Página creada 🎉');
+}
+
+document.querySelectorAll('.overlay').forEach(o=>{o.addEventListener('click',function(e){if(e.target===this)this.classList.remove('open');});});
+</script>
+</body>
+</html>
